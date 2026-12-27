@@ -1,0 +1,48 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+body { margin:0; background:#101121; color:white; font:16px system-ui; overflow:hidden }
+iframe,video { width:100vw; height:100vh; border:0 }
+</style>
+<body>
+<script>
+const params = new URLSearchParams(location.search);
+if (params.has('clip')) {
+  const frame = document.createElement('iframe');
+  frame.allow = 'autoplay; fullscreen';
+  frame.allowFullscreen = true;
+  frame.src = 'https://clips.twitch.tv/embed?' + new URLSearchParams({
+    parent:location.hostname, clip:params.get('clip'), autoplay:'true', muted:'false'
+  });
+  document.body.append(frame);
+} else if (/^[0-5]$/.test(params.get('demo'))) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 640;
+  canvas.height = 360;
+  const ctx = canvas.getContext('2d');
+  const scene = new Image();
+  scene.onload = () => {
+    const video = document.createElement('video');
+    video.controls = video.autoplay = video.muted = true;
+    video.srcObject = canvas.captureStream(30);
+    document.body.append(video);
+    let time = 0;
+    function draw() {
+      if (!video.paused) time += 1/30;
+      const zoom = 1.05 + .05*Math.sin(time*.25);
+      ctx.drawImage(scene,320*(1-zoom),180*(1-zoom),640*zoom,360*zoom);
+      for(let i=0;i<75;i++){
+        const x = (i*149+time*(7+i%9))%640;
+        const y = (i*83+360-(time*9)%360)%360;
+        ctx.fillStyle = 'rgba(255,244,197,'+(.45+.4*Math.sin(time*2+i))+')';
+        ctx.beginPath();
+        ctx.arc(x,y,1+i%3*.55,0,Math.PI*2);
+        ctx.fill();
+      }
+    }
+    draw();
+    setInterval(draw,1000/30);
+  };
+  scene.src = params.get('demo')+'.png';
+}
+</script>

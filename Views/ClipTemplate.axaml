@@ -1,0 +1,41 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ClipBrowser.ViewModels"
+    xmlns:v="using:ClipBrowser.Views">
+  <DataTemplate x:Key="ClipTemplate" x:DataType="vm:ClipViewModel">
+    <Border Classes="card">
+      <Grid RowDefinitions="*,106">
+        <Button Classes="preview" Command="{Binding Watch}" ToolTip.Tip="Play clip" AutomationProperties.Name="{Binding Title}">
+          <Grid ClipToBounds="True">
+            <v:ThumbnailImage Url="{Binding Thumbnail}" Stretch="UniformToFill"/>
+            <Border Classes="play">
+              <PathIcon Data="M 0,0 L 16,10 L 0,20 Z" Width="14" Height="16" Foreground="White" Margin="3,0,0,0"/>
+            </Border>
+            <Border Classes="badge" HorizontalAlignment="Left">
+              <StackPanel Orientation="Horizontal" Spacing="6">
+                <PathIcon Width="15" Height="12" Foreground="White"
+                          Data="M0,8 Q10,-6 20,8 Q10,22 0,8 Z M6,8 A4,4 0 1 0 14,8 A4,4 0 1 0 6,8 Z"/>
+                <TextBlock Text="{Binding Views, StringFormat='{}{0:N0} views'}"/>
+              </StackPanel>
+            </Border>
+            <Border Classes="badge" HorizontalAlignment="Right"><TextBlock Text="{Binding Duration}"/></Border>
+          </Grid>
+        </Button>
+        <Grid Grid.Row="1" RowDefinitions="30,26,26" Margin="15,10,15,12">
+          <Button Classes="bare" Command="{Binding Watch}" ToolTip.Tip="{Binding Title}">
+            <TextBlock Classes="title" Text="{Binding Title}"/>
+          </Button>
+          <Grid Grid.Row="1" ColumnDefinitions="*,*">
+            <Button Classes="bare" Command="{Binding SelectCategory}" ToolTip.Tip="{Binding Category}">
+              <TextBlock Text="{Binding Category}" TextTrimming="CharacterEllipsis"/>
+            </Button>
+            <Button Grid.Column="1" Classes="bare" Command="{Binding SelectCreator}" HorizontalAlignment="Right" ToolTip.Tip="{Binding Creator}">
+              <TextBlock Text="{Binding Creator, StringFormat='@{0}'}" TextTrimming="CharacterEllipsis"/>
+            </Button>
+          </Grid>
+          <TextBlock Grid.Row="2" Classes="caption" VerticalAlignment="Center" Text="{Binding Date}"/>
+        </Grid>
+      </Grid>
+    </Border>
+  </DataTemplate>
+</ResourceDictionary>

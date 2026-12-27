@@ -1,0 +1,10 @@
+<Application xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ClipBrowser.ViewModels"
+    xmlns:v="using:ClipBrowser.Views" x:Class="ClipBrowser.App" RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme/>
+    <StyleInclude Source="avares://ClipBrowser/Styles/Browser.axaml"/>
+  </Application.Styles>
+</Application>
+

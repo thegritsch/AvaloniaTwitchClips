@@ -1,0 +1,128 @@
+<Styles xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ClipBrowser.ViewModels"
+    xmlns:v="using:ClipBrowser.Views">
+  <Styles.Resources>
+    <SolidColorBrush x:Key="Blue">#0876C9</SolidColorBrush>
+    <SolidColorBrush x:Key="Sidebar">#D9151823</SolidColorBrush>
+    <SolidColorBrush x:Key="Card">#AE1F2433</SolidColorBrush>
+    <SolidColorBrush x:Key="Veil">#55090E1E</SolidColorBrush>
+    <SolidColorBrush x:Key="Hairline">#36FFFFFF</SolidColorBrush>
+  </Styles.Resources>
+  <Style Selector="Window">
+    <Setter Property="Background" Value="#121726"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="FontSize" Value="14"/>
+  </Style>
+  <Style Selector="Border.sidebar">
+    <Setter Property="Background" Value="{DynamicResource Sidebar}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Hairline}"/>
+    <Setter Property="BorderThickness" Value="0,0,1,0"/>
+  </Style>
+  <Style Selector="TextBlock.section">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="17"/>
+    <Setter Property="VerticalAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="Foreground" Value="#CED4E8"/>
+    <Setter Property="FontSize" Value="13"/>
+  </Style>
+  <Style Selector="TextBox, ComboBox">
+    <Setter Property="Height" Value="38"/>
+    <Setter Property="CornerRadius" Value="5"/>
+    <Setter Property="BorderBrush" Value="#57FFFFFF"/>
+    <Setter Property="Background" Value="#52050914"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+  </Style>
+  <Style Selector="TextBox">
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Button">
+    <Setter Property="CornerRadius" Value="5"/>
+    <Setter Property="Cursor" Value="Hand"/>
+  </Style>
+  <Style Selector="Button.fetch">
+    <Setter Property="Background" Value="{DynamicResource Blue}"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="Height" Value="39"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Margin" Value="0,4,0,0"/>
+  </Style>
+  <Style Selector="Button.page">
+    <Setter Property="Width" Value="34"/>
+    <Setter Property="Height" Value="32"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+  </Style>
+  <Style Selector="Button.page.current">
+    <Setter Property="Background" Value="{DynamicResource Blue}"/>
+    <Setter Property="Foreground" Value="White"/>
+  </Style>
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource Card}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource Hairline}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="12"/>
+    <Setter Property="ClipToBounds" Value="True"/>
+    <Setter Property="BoxShadow" Value="0 4 14 0 #26000000"/>
+  </Style>
+  <Style Selector="Border.card:pointerover">
+    <Setter Property="BorderBrush" Value="#ABCFEBFF"/>
+    <Setter Property="Background" Value="#D3263046"/>
+  </Style>
+  <Style Selector="Button.bare, Button.preview">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Padding" Value="0"/>
+    <Setter Property="MinHeight" Value="0"/>
+    <Setter Property="Foreground" Value="#9BD8FF"/>
+  </Style>
+  <Style Selector="Button.bare /template/ ContentPresenter, Button.preview /template/ ContentPresenter">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="BorderThickness" Value="0"/>
+  </Style>
+  <Style Selector="Button.preview">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="VerticalAlignment" Value="Stretch"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+    <Setter Property="CornerRadius" Value="11,11,0,0"/>
+    <Setter Property="ClipToBounds" Value="True"/>
+  </Style>
+  <Style Selector="Border.play">
+    <Setter Property="Width" Value="42"/>
+    <Setter Property="Height" Value="42"/>
+    <Setter Property="CornerRadius" Value="21"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="#80FFFFFF"/>
+    <Setter Property="Background" Value="#8010192C"/>
+  </Style>
+  <Style Selector="Button.preview:pointerover Border.play">
+    <Setter Property="Background" Value="{DynamicResource Blue}"/>
+  </Style>
+  <Style Selector="Border.badge">
+    <Setter Property="Background" Value="#CC090D18"/>
+    <Setter Property="CornerRadius" Value="4"/>
+    <Setter Property="Padding" Value="7,3"/>
+    <Setter Property="Margin" Value="10"/>
+    <Setter Property="VerticalAlignment" Value="Bottom"/>
+  </Style>
+  <Style Selector="Border.badge TextBlock">
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="FontSize" Value="17"/>
+    <Setter Property="Foreground" Value="White"/>
+    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+  </Style>
+  <Style Selector="Button.bare:pointerover TextBlock">
+    <Setter Property="Foreground" Value="#BAE4FF"/>
+    <Setter Property="TextDecorations" Value="Underline"/>
+  </Style>
+</Styles>

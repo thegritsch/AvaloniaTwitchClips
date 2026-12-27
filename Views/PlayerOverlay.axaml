@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ClipBrowser.ViewModels"
+             x:Class="ClipBrowser.Views.PlayerOverlay">
+  <UserControl.Styles>
+    <Style Selector="Button.browse">
+      <Setter Property="Background" Value="#303340"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="CornerRadius" Value="6"/>
+      <Setter Property="Padding" Value="12,6"/>
+    </Style>
+    <Style Selector="Button.browse:disabled /template/ ContentPresenter">
+      <Setter Property="Background" Value="#242733"/>
+      <Setter Property="Foreground" Value="#ACB3C6"/>
+      <Setter Property="Opacity" Value="0.85"/>
+    </Style>
+    <Style Selector="Button.browse:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#454B62"/>
+      <Setter Property="Foreground" Value="White"/>
+    </Style>
+  </UserControl.Styles>
+  <Grid>
+    <Border x:Name="Shade" Background="#050711" Opacity="0" PointerPressed="DismissBackdrop">
+      <Border.Transitions>
+        <Transitions>
+          <DoubleTransition Property="Opacity" Duration="0:0:0.20"/>
+        </Transitions>
+      </Border.Transitions>
+    </Border>
+    <Border x:Name="PanelCard" x:DataType="vm:PlaybackViewModel" IsVisible="False" Background="#13151E"
+            Margin="48,36" MaxWidth="1000" MaxHeight="620" CornerRadius="12"
+            Padding="1,0,1,1" BoxShadow="0 14 48 0 #70000000">
+      <Grid RowDefinitions="56,*">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" Margin="18,0,12,0">
+          <TextBlock x:Name="Message" Foreground="White" VerticalAlignment="Center"
+                     FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+          <Button Grid.Column="1" Classes="browse" Content="← Previous" Click="Previous"
+                  IsEnabled="{Binding CanPrevious}" ToolTip.Tip="Previous clip (Left arrow)"/>
+          <TextBlock Grid.Column="2" Text="{Binding Position}" Foreground="#D7DBEC"
+                     VerticalAlignment="Center" HorizontalAlignment="Center" MinWidth="84" TextAlignment="Center"/>
+          <Button Grid.Column="3" Classes="browse" Content="Next →" Click="Next"
+                  IsEnabled="{Binding CanNext}" ToolTip.Tip="Next clip (Right arrow)"/>
+          <Button x:Name="External" Grid.Column="4" Content="Open on Twitch"
+                  Margin="10,0" Click="OpenExternal"/>
+          <Button x:Name="CloseButton" Grid.Column="5" Margin="10,0,0,0" Content="Close  ×" Click="DismissButton"
+                  Background="#303340" Foreground="White" CornerRadius="6" ToolTip.Tip="Close (Esc)"/>
+        </Grid>
+        <Border Grid.Row="1" Background="Black" Margin="0,0,0,9">
+          <Grid x:Name="VideoHost"/>
+        </Border>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>
+
