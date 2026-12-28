@@ -19,9 +19,7 @@
           <StackPanel Margin="22,30,22,24" Spacing="12">
             <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,24">
             <StackPanel Orientation="Horizontal" Spacing="10">
-              <Border Background="{DynamicResource Blue}" Width="34" Height="34" CornerRadius="9">
-                <PathIcon Data="M 0,0 L 16,10 L 0,20 Z" Width="14" Height="16" Foreground="White" Margin="2,0,0,0"/>
-              </Border>
+              <Image RenderOptions.BitmapInterpolationMode="HighQuality" Source="/Assets/ClipBrowser.png" Width="40" Height="40" VerticalAlignment="Center"/>
               <TextBlock Text="Twitch Clips" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </StackPanel>
             <Button x:Name="SettingsButton" Grid.Column="1" Content="⚙" FontSize="19" Width="36" Height="36" Padding="0"
@@ -30,10 +28,27 @@
             </Grid>
             <TextBlock Classes="section" Text="Channel"/>
             <TextBox Watermark="@  Streamer username" Text="{Binding Login, Mode=TwoWay}"/>
-            <TextBlock Classes="caption" Text="Start date · local time"/>
-            <TextBox Watermark="dd.MM.yyyy HH:mm" Text="{Binding Start, Mode=TwoWay}"/>
-            <TextBlock Classes="caption" Text="End date · local time"/>
-            <TextBox Watermark="dd.MM.yyyy HH:mm" Text="{Binding End, Mode=TwoWay}"/>
+            <Grid ColumnDefinitions="*,Auto">
+              <TextBlock Classes="caption" Text="Dates · local time" VerticalAlignment="Center"/>
+              <Button Grid.Column="1" Classes="bare" Content="Clear dates" Command="{Binding ClearDates}"/>
+            </Grid>
+            <StackPanel Spacing="6">
+              <TextBlock Classes="caption" Text="Start date"/>
+              <CalendarDatePicker x:Name="StartCalendar" Watermark="Select start date" SelectedDate="{Binding Start, Mode=TwoWay}"
+                                  SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy"/>
+              <TimePicker x:Name="StartClock" IsVisible="{Binding CustomTimes}" ClockIdentifier="24HourClock"
+                          SelectedTime="{Binding StartTime, Mode=TwoWay}" AutomationProperties.Name="Start time"/>
+            </StackPanel>
+            <StackPanel Spacing="6">
+              <TextBlock Classes="caption" Text="End date"/>
+              <CalendarDatePicker x:Name="EndCalendar" Watermark="Select end date" SelectedDate="{Binding End, Mode=TwoWay}"
+                                  SelectedDateFormat="Custom" CustomDateFormatString="dd.MM.yyyy"/>
+              <TimePicker x:Name="EndClock" IsVisible="{Binding CustomTimes}" ClockIdentifier="24HourClock"
+                          SelectedTime="{Binding EndTime, Mode=TwoWay}" AutomationProperties.Name="End time"/>
+            </StackPanel>
+            <CheckBox x:Name="TimeToggle" Content="Set specific times" IsChecked="{Binding CustomTimes, Mode=TwoWay}"/>
+            <TextBlock Classes="caption" IsVisible="{Binding !CustomTimes}" TextWrapping="Wrap" Text="Whole days, including the end date."/>
+            <TextBlock Classes="caption" IsVisible="{Binding CustomTimes}" TextWrapping="Wrap" Text="Leave the end time blank to include the full end date."/>
             <Button Classes="fetch" Content="Fetch clips" Command="{Binding Fetch}" IsEnabled="{Binding !Busy}"/>
             <Border Height="1" Background="{DynamicResource Hairline}" Margin="0,12"/>
             <Grid ColumnDefinitions="*,Auto">
@@ -94,3 +109,6 @@
     <v:PlayerOverlay x:Name="Overlay" IsHitTestVisible="False"/>
   </Grid>
 </Window>
+
+
+

@@ -10,6 +10,7 @@
     <SolidColorBrush x:Key="Hairline">#36FFFFFF</SolidColorBrush>
   </Styles.Resources>
   <Style Selector="Window">
+    <Setter Property="Icon" Value="avares://ClipBrowser/Assets/ClipBrowser.png"/>
     <Setter Property="Background" Value="#121726"/>
     <Setter Property="Foreground" Value="White"/>
     <Setter Property="FontSize" Value="14"/>
@@ -34,6 +35,61 @@
     <Setter Property="BorderBrush" Value="#57FFFFFF"/>
     <Setter Property="Background" Value="#52050914"/>
     <Setter Property="HorizontalAlignment" Value="Stretch"/>
+  </Style>
+  <Style Selector="CalendarDatePicker, TimePicker">
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="Height" Value="38"/>
+    <Setter Property="CornerRadius" Value="5"/>
+    <Setter Property="BorderBrush" Value="#57FFFFFF"/>
+    <Setter Property="Background" Value="#52050914"/>
+  </Style>
+  <!-- Fluent normally shows today's day number even when the field is empty. -->
+  <Style Selector="CalendarDatePicker /template/ Button#PART_Button">
+    <Setter Property="Width" Value="32"/>
+    <Setter Property="Margin" Value="0,0,3,0"/>
+    <Setter Property="ToolTip.Tip" Value="Open calendar"/>
+    <Setter Property="AutomationProperties.Name" Value="Open calendar"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="Transparent">
+          <Path Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center"
+                Stroke="{TemplateBinding Foreground}" StrokeThickness="1.5" StrokeJoin="Round"
+                Data="M 3,3 H 15 Q 17,3 17,5 V 15 Q 17,17 15,17 H 3 Q 1,17 1,15 V 5 Q 1,3 3,3 Z M 5,1 V 5 M 13,1 V 5 M 1,8 H 17 M 5,11 H 7 M 10,11 H 12 M 5,14 H 7"/>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Foreground" Value="#D2E5FF"/>
+  </Style>
+  <Style Selector="CalendarDatePicker /template/ Button#PART_Button:pointerover">
+    <Setter Property="Foreground" Value="#7BC8FF"/>
+  </Style>
+  <!-- Preserve the native popup and its named parts, replacing the segmented clock face. -->
+  <Style Selector="TimePicker /template/ Button#PART_FlyoutButton">
+    <Setter Property="MinWidth" Value="0"/>
+    <Setter Property="HorizontalAlignment" Value="Stretch"/>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Width="{ReflectionBinding $parent[TimePicker].Bounds.Width}" HorizontalAlignment="Center"
+                Background="#52050914" BorderBrush="#57FFFFFF" BorderThickness="1" CornerRadius="5">
+          <Grid>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}"
+                              Opacity="0" IsHitTestVisible="False"/>
+            <TextBlock Margin="4,0,38,0" VerticalAlignment="Center" Foreground="White"
+                       Text="{ReflectionBinding $parent[TimePicker].SelectedTime, Converter={x:Static v:ClockDisplay.Format}}"/>
+            <Path Width="18" Height="18" HorizontalAlignment="Right" VerticalAlignment="Center"
+                  Margin="0,0,10,0" Stroke="#D2E5FF" StrokeThickness="1.5" StrokeJoin="Round"
+                  Data="M 9,1 A 8,8 0 1 1 9,17 A 8,8 0 1 1 9,1 Z M 9,4 V 9 L 13,11"/>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="TimePicker /template/ Button#PART_FlyoutButton:pointerover /template/ Border">
+    <Setter Property="BorderBrush" Value="#7BC8FF"/>
+  </Style>
+  <Style Selector="TimePicker:focus-within /template/ Button#PART_FlyoutButton /template/ Border">
+    <Setter Property="BorderBrush" Value="#7BC8FF"/>
   </Style>
   <Style Selector="TextBox">
     <Setter Property="VerticalContentAlignment" Value="Center"/>
@@ -126,3 +182,8 @@
     <Setter Property="TextDecorations" Value="Underline"/>
   </Style>
 </Styles>
+
+
+
+
+

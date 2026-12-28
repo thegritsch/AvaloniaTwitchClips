@@ -97,6 +97,41 @@ await using (var cold = coldBuilder.Build())
     Check(probes == 2 && searches == 1, "cold start recovered and search sent exactly once");
     await cold.StopAsync();
 }
+DateTime? first = null, last = null;
+int calls = 0;
+var browser = new ClipBrowser.ViewModels.BrowserViewModel((login, from, to) =>
+{
+    first = from;
+    last = to;
+    calls++;
+    return Task.FromResult(new List<ClipBrowser.Models.Clip>());
+}, _ => { }) { Login = "sample" };
+await browser.LoadAsync();
+Check(first == null && last == null && calls == 1, "no dates retains Twitch defaults");
+foreach (var day in new[] { new DateTime(2026, 3, 29), new DateTime(2026, 10, 25), new DateTime(2024, 2, 29) })
+{
+    browser.Start = browser.End = day;
+    await browser.LoadAsync();
+    Check(first == day && last == day.AddDays(1) && first.Value.Kind == DateTimeKind.Local &&
+        last.Value.ToUniversalTime() == day.AddDays(1).ToUniversalTime(), "inclusive local day " + day.ToShortDateString());
+}
+browser.CustomTimes = true;
+browser.StartTime = new TimeSpan(9, 15, 0);
+browser.EndTime = new TimeSpan(16, 45, 0);
+await browser.LoadAsync();
+Check(first?.TimeOfDay == browser.StartTime && last?.TimeOfDay == browser.EndTime, "custom time range");
+browser.EndTime = TimeSpan.Zero;
+await browser.LoadAsync();
+Check(calls == 5 && browser.Status.Contains("precede"), "explicit midnight and reversed range");
+browser.CustomTimes = false;
+await browser.LoadAsync();
+Check(first?.Hour == 0 && last == first?.AddDays(1), "hidden clocks ignored");
+browser.ClearDates.Execute(null);
+Check(browser.Start == null && browser.End == null && browser.StartTime == TimeSpan.Zero &&
+    browser.EndTime == null && !browser.CustomTimes, "clear dates");
+browser.Start = new DateTime(2020, 1, 1);
+await browser.LoadAsync();
+Check(first == browser.Start && last == null, "start only");
 sealed class MockTwitch : HttpMessageHandler
 {
     public int Tokens, Calls;
@@ -128,5 +163,6 @@ sealed class MockTwitch : HttpMessageHandler
 
     static HttpResponseMessage Json(string body) => new(HttpStatusCode.OK) { Content = new StringContent(body) };
 }
+
 
 

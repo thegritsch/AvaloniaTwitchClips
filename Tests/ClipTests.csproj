@@ -6,7 +6,9 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../ViewModels/*.cs" Exclude="../ViewModels/SettingsViewModel.cs" />
     <ProjectReference Include="../Backend/ClipServer.csproj"/>
     <Compile Include="../Services/ClipApi.cs" Link="ClipApi.cs"/>
   </ItemGroup>
 </Project>
+

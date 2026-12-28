@@ -39,7 +39,9 @@ public sealed class ClipPlayer : NativeControlHost
                 throw new PlatformNotSupportedException("In-app playback requires Windows and Edge WebView2.");
             var profile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "ClipBrowser", "WebView2");
-            var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: profile);
+            // This dedicated player starts only after the user opens a clip.
+            var options = new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required");
+            var environment = await CoreWebView2Environment.CreateAsync(userDataFolder: profile, options: options);
             if (version != generation) return;
             var created = await environment.CreateCoreWebView2ControllerAsync(handle);
             if (version != generation) { created.Close(); return; }
@@ -59,6 +61,7 @@ public sealed class ClipPlayer : NativeControlHost
                 Avalonia.Threading.Dispatcher.UIThread.Post(() => ShortcutPressed?.Invoke(key));
             };
             var web = controller.CoreWebView2;
+            web.IsMuted = false;
             web.SetVirtualHostNameToFolderMapping(Host, Path.Combine(AppContext.BaseDirectory, "Player"),
                 CoreWebView2HostResourceAccessKind.Deny);
             web.Settings.AreHostObjectsAllowed = false;
@@ -123,3 +126,4 @@ public sealed class ClipPlayer : NativeControlHost
         base.DestroyNativeControlCore(control);
     }
 }
+

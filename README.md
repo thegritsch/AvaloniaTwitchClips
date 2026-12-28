@@ -16,7 +16,7 @@ Use the [Render deployment guide](Backend/DEPLOY.md) and render.yaml at the repo
 
 Do not send users your credentials. For users who should never enter anything, deploy the standalone server and set BaseUrl to its HTTPS address before distribution. The hosted-only build omits local server code and credential settings. Build it with dotnet publish -c Release -p:HostedOnly=true and replace the published backend.json with your real URL. See [server setup](Backend/DEPLOY.md).
 
-Enter a Twitch login and select Fetch Clips. Leave dates blank for Twitch defaults, or type local times like 26.12.2026 15:11. A start without an end runs through now. Searches stop at ten pages of 100 results. Narrow the date range to find more clips. [Twitch Get Clips](https://dev.twitch.tv/docs/api/reference/clips)
+Enter a Twitch login and select Fetch Clips. Leave both calendars blank for Twitch defaults. A start alone runs from local midnight through now. Choose the same date twice for one full day. The end date is included by using the following local midnight as the boundary. Enable Set specific times for 24-hour controls. A blank end time still includes the whole end date. An explicit 00:00 ends at the beginning of that date. Clear dates resets both dates and clocks. Searches stop at ten pages of 100 results. Narrow the date range to find more clips. [Twitch Get Clips](https://dev.twitch.tv/docs/api/reference/clips)
 
 Choose a field in Sort by and click the arrow to reverse the order. Category and clipper links filter the results. Click the play icon, title or thumbnail to watch in the app. Open on Twitch launches the system browser.
 
@@ -74,6 +74,7 @@ Declare xmlns:controls="using:ClipBrowser.Controls" in your XAML and add
 Source accepts an HTTPS Twitch clip URL, demo:0 through demo:5, or null to stop. Changing Source reuses the same WebView2 controller. Handle PlaybackFailed for initialization and navigation errors. Twitch displays its own errors inside the iframe. Controls/ClipPlayer.cs owns the native browser lifecycle. Views/PlayerOverlay.axaml hosts playback above the results in the main window. Close it with Escape, the Close button, or a click on the dimmed backdrop. The backdrop transition is defined in XAML and its target opacity is set in PlayerOverlay.Play. Player/index.html contains the iframe and offline scene renderer.
 
 The app uses the WebView2 Core assembly only. The project excludes the package build targets to avoid importing WPF and WinForms into Avalonia.
+
 
 
 

@@ -1,0 +1,7 @@
+**
+!Backend/
+!Backend/*.cs
+!Backend/ClipServer.csproj
+!Backend/Dockerfile
+!Models/
+!Models/Clip.cs

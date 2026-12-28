@@ -23,7 +23,8 @@ if (params.has('clip')) {
   const scene = new Image();
   scene.onload = () => {
     const video = document.createElement('video');
-    video.controls = video.autoplay = video.muted = true;
+    video.controls = video.autoplay = true;
+    video.muted = false;
     video.srcObject = canvas.captureStream(30);
     document.body.append(video);
     let time = 0;
@@ -46,3 +47,4 @@ if (params.has('clip')) {
   scene.src = params.get('demo')+'.png';
 }
 </script>
+

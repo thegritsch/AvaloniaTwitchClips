@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets/ClipBrowser.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
@@ -47,3 +48,4 @@
     <AvaloniaXaml Remove="Views/SettingsWindow.axaml" />
   </ItemGroup>
 </Project>
+

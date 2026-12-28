@@ -21,8 +21,12 @@ public sealed class BrowserViewModel : INotifyPropertyChanged
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
 
     public string? Login { get; set; }
-    public string? Start { get; set; }
-    public string? End { get; set; }
+    public DateTime? Start { get; set => Set(ref field, value); }
+    public DateTime? End { get; set => Set(ref field, value); }
+    public bool CustomTimes { get; set => Set(ref field, value); }
+    public TimeSpan? StartTime { get; set => Set(ref field, value); } = TimeSpan.Zero;
+    public TimeSpan? EndTime { get; set => Set(ref field, value); }
+    public Command ClearDates { get; }
     public string Status { get; private set => Set(ref field, value); } = "";
     public bool Busy { get; private set => Set(ref field, value); }
     public string[] Categories { get; private set; } = [];
@@ -69,6 +73,13 @@ public sealed class BrowserViewModel : INotifyPropertyChanged
         this.launch = launch;
         Fetch = new(async () => await LoadAsync());
         Clear = new(ResetFilters);
+        ClearDates = new(() =>
+        {
+            Start = End = null;
+            StartTime = TimeSpan.Zero;
+            EndTime = null;
+            CustomTimes = false;
+        });
         Sort = new(parameter =>
         {
             if (parameter is not string key) return;
@@ -90,12 +101,14 @@ public sealed class BrowserViewModel : INotifyPropertyChanged
         ResetFilters();
     }
 
-    static DateTime? ReadDate(string? text)
+    static DateTime LocalBoundary(DateTime date, TimeSpan? time, bool end)
     {
-        if (string.IsNullOrWhiteSpace(text)) return null;
-        if (DateTime.TryParseExact(text.Trim(), "dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture,
-            DateTimeStyles.AssumeLocal, out var date)) return date;
-        throw new FormatException("Enter local dates as dd.MM.yyyy HH:mm.");
+        // Advance the calendar date before converting to UTC, even on 23/25-hour days.
+        var wall = DateTime.SpecifyKind(date.Date, DateTimeKind.Unspecified);
+        wall = end && time == null ? wall.AddDays(1) : wall.Add(time ?? TimeSpan.Zero);
+        if (TimeZoneInfo.Local.IsInvalidTime(wall))
+            throw new FormatException("That time is skipped by the local clock change. Choose another time.");
+        return DateTime.SpecifyKind(wall, DateTimeKind.Local);
     }
 
     public async Task LoadAsync()
@@ -106,9 +119,12 @@ public sealed class BrowserViewModel : INotifyPropertyChanged
         {
             var user = Login?.Trim().TrimStart('@');
             if (string.IsNullOrEmpty(user)) throw new FormatException("Enter a Twitch username.");
-            var from = ReadDate(Start);
-            var to = ReadDate(End);
-            if (from == null && to != null) throw new FormatException("Enter a start date too.");
+            if (Start == null && (End != null || (CustomTimes && StartTime > TimeSpan.Zero)))
+                throw new FormatException("Choose a start date.");
+            if (CustomTimes && EndTime.HasValue && End == null)
+                throw new FormatException("Choose an end date for the selected end time.");
+            DateTime? from = Start.HasValue ? LocalBoundary(Start.Value, CustomTimes ? StartTime : null, false) : null;
+            DateTime? to = End.HasValue ? LocalBoundary(End.Value, CustomTimes ? EndTime : null, true) : null;
             if (from >= (to ?? DateTime.Now)) throw new FormatException("Start must precede the end time.");
             Status = "Fetching clips…";
             var loading = fetch(user, from, to);
@@ -195,5 +211,6 @@ public sealed class BrowserViewModel : INotifyPropertyChanged
         return buttons;
     }
 }
+
 
 
