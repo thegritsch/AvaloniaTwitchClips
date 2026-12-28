@@ -6,8 +6,10 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Backend/**;Tests/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
+    <Content Include="backend.json" CopyToOutputDirectory="PreserveNewest" />
     <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
     <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
     <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
@@ -15,11 +17,33 @@
     <Reference Include="Microsoft.Web.WebView2.Core" HintPath="$(PkgMicrosoft_Web_WebView2)/lib_manual/netcoreapp3.0/Microsoft.Web.WebView2.Core.dll" />
     <AvaloniaResource Include="Assets/**/*" />
     <Content Include="Player/**/*" CopyToOutputDirectory="PreserveNewest" />
+    <AvaloniaResource Remove="Backend\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaXaml Remove="Backend\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Remove="Backend\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Backend\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <AdditionalFiles Remove="Backend\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Backend\**" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(HostedOnly)' != 'true'">
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+    <Compile Include="Backend/ClipServer.cs;Backend/Twitch.cs;Backend/TwitchSession.cs" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(HostedOnly)' == 'true'">
+    <DefineConstants>$(DefineConstants);HOSTED_ONLY</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(HostedOnly)' == 'true'">
+    <Compile Remove="Services/CredentialStore.cs;Services/LocalBackend.cs;ViewModels/SettingsViewModel.cs;Views/SettingsWindow.axaml.cs" />
+    <AvaloniaXaml Remove="Views/SettingsWindow.axaml" />
   </ItemGroup>
 </Project>
-
-
-
-
-
-

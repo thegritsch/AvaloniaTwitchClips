@@ -17,12 +17,17 @@
       <Border Classes="sidebar">
         <ScrollViewer>
           <StackPanel Margin="22,30,22,24" Spacing="12">
-            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,24">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,24">
+            <StackPanel Orientation="Horizontal" Spacing="10">
               <Border Background="{DynamicResource Blue}" Width="34" Height="34" CornerRadius="9">
                 <PathIcon Data="M 0,0 L 16,10 L 0,20 Z" Width="14" Height="16" Foreground="White" Margin="2,0,0,0"/>
               </Border>
               <TextBlock Text="Twitch Clips" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
             </StackPanel>
+            <Button x:Name="SettingsButton" Grid.Column="1" Content="⚙" FontSize="19" Width="36" Height="36" Padding="0"
+                    HorizontalContentAlignment="Center" ToolTip.Tip="Settings" AutomationProperties.Name="Settings"
+                    IsVisible="False" IsEnabled="{Binding !Busy}"/>
+            </Grid>
             <TextBlock Classes="section" Text="Channel"/>
             <TextBox Watermark="@  Streamer username" Text="{Binding Login, Mode=TwoWay}"/>
             <TextBlock Classes="caption" Text="Start date · local time"/>

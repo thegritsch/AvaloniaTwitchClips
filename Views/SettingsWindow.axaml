@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="ClipBrowser.Views.SettingsWindow"
+        Title="Settings" Width="470" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" Background="#191F30">
+  <StackPanel Margin="26" Spacing="12">
+    <TextBlock Text="Twitch settings" FontSize="24" FontWeight="SemiBold"/>
+    <TextBlock x:Name="Hint" TextWrapping="Wrap" Foreground="#C9D6EC"/>
+    <TextBlock Text="Client ID" Margin="0,6,0,0"/>
+    <TextBox x:Name="ClientId" Watermark="Twitch client ID" MaxLength="256"/>
+    <TextBlock Text="Client secret"/>
+    <TextBox x:Name="Secret" PasswordChar="●" Watermark="Enter client secret" MaxLength="512"
+             IsUndoEnabled="False"/>
+    <TextBlock Text="Both values are encrypted for your Windows account. Twitch checks them on your next live search."
+               TextWrapping="Wrap" Classes="caption"/>
+    <TextBlock x:Name="Error" Foreground="#FFB8AF" TextWrapping="Wrap" MinHeight="20"/>
+    <Grid ColumnDefinitions="Auto,*,Auto,10,Auto">
+      <Button x:Name="Remove" Content="Remove" Click="RemoveSaved" Foreground="#FFB8AF"/>
+      <Button Grid.Column="2" Content="Cancel" IsCancel="True" Click="Cancel"/>
+      <Button Grid.Column="4" Content="Save" Background="{DynamicResource Blue}" Foreground="White"
+              Click="Save" IsDefault="True" Padding="20,6"/>
+    </Grid>
+  </StackPanel>
+</Window>

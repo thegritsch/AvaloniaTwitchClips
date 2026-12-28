@@ -111,7 +111,10 @@ public sealed class BrowserViewModel : INotifyPropertyChanged
             if (from == null && to != null) throw new FormatException("Enter a start date too.");
             if (from >= (to ?? DateTime.Now)) throw new FormatException("Start must precede the end time.");
             Status = "Fetching clips…";
-            clips = await fetch(user, from, to);
+            var loading = fetch(user, from, to);
+            if (await Task.WhenAny(loading, Task.Delay(5000)) != loading)
+                Status = "Still connecting… A sleeping server can take a minute to start.";
+            clips = await loading;
             channel = user;
             ResetFilters();
         }
@@ -192,4 +195,5 @@ public sealed class BrowserViewModel : INotifyPropertyChanged
         return buttons;
     }
 }
+
 
