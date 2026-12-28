@@ -1,0 +1,3 @@
+[submodule "ClipServer"]
+	path = ClipServer
+	url = https://github.com/thegritsch/ClipServer.git
